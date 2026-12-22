@@ -6,13 +6,18 @@ A personal party tracker built with Muse. Paste an organizer or ticket link and 
 
 ## What it does
 
-- **Add by link** — ticket pages, organizer listings, event collections, promoter pages, and Instagram profiles all work as sources
-- **Weekend passes** — one expandable card per pass, with each individual party inside
+- **Add by link** — ticket pages, organizer listings, event collections, promoter pages, and Instagram profiles all work as sources, with a fallback chain that follows outbound ticket links and bio links
+- **Weekend passes** — one expandable card per pass with each included party inside; separately-sold parties stand alone
+- **Coming up next spotlight** — regular card, full portrait poster, gradient frame and sticker, with its own Hide button
 - **Poster photos** on every entry, stored by the app
+- **Collapsed search & filters** — events first, controls behind one button with an active-filter badge
 - **List | Calendar toggle** — month view with photo dots; pass parties land on their own dates
-- **Prices in original currency**, tap a non-USD price for the USD conversion
+- **Prices in original currency** with automatic USD conversion chips on load
+- **Promo chip** — "Promo: MANDJ" tap-to-copy on Unleash and Gloss cards
+- **Map links** — tap a venue to open it in Google Maps
 - **Ticket-bought check** — one icon, no status clutter; it's a personal app
-- **Refresh all + silent daily refresh**, with new/changed highlights and no duplicates
+- **Refresh all with a progress panel** (no flashing) **+ silent daily refresh**, new/changed highlights, no duplicates
+- **Light/dark mode** — pink Sugar Pop by day, purple on dark gray by night, over a layered Ticket Sweep background
 - **Data that sticks** — persistent storage, archive after 6 months, JSON export/import backup
 
 ## Build your own
