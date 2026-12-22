@@ -4,7 +4,9 @@ A personal party tracker built with Muse. Paste an organizer or ticket link and 
 
 ![Style](https://img.shields.io/badge/style-Sugar%20Pop-ff8fab)
 
-<img src="preview.jpg" alt="Party Pop app preview" width="320">
+<img src="preview.jpg" alt="Party Pop light mode" width="300"> <img src="preview-dark.jpg" alt="Party Pop dark mode" width="300">
+
+*Light mode: pink Sugar Pop. Dark mode: purple on dark gray. Both over the layered Ticket Sweep background.*
 
 ## What it does
 
