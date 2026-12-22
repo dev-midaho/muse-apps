@@ -4,6 +4,8 @@ A personal party tracker built with Muse. Paste an organizer or ticket link and 
 
 ![Style](https://img.shields.io/badge/style-Sugar%20Pop-ff8fab)
 
+<img src="preview.jpg" alt="Party Pop app preview" width="320">
+
 ## What it does
 
 - **Add by link** — ticket pages, organizer listings, event collections, promoter pages, and Instagram profiles all work as sources, with a fallback chain that follows outbound ticket links and bio links
