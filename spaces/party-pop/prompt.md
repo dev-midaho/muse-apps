@@ -32,6 +32,9 @@ Round 1 before UI: data model, indexes, pagination, background refresh, photo st
 - https://www.eventbrite.com/cc/afterglow-parties-79629/ — collection with many past editions; import upcoming only
 - https://www.instagram.com/mull.party/ and https://ra.co/promoters/120252 — same promoter, both sources, never duplicate the party
 - https://www.instagram.com/daytimerealness/ — bio link is one Eventbrite ticket page; import it, don't invent recurring dates
+- https://winterparty.com/2027/events.html — festival events listing; follow outbound ticket links for dates/venues/tiers/prices
+- https://purplefoundation.org/tickets — organizer tickets page; extract events, tiers, and prices
+- https://ricsenapresents.com/#upcoming — organizer upcoming-events section; follow outbound ticket links
 
 **Verify before calling it done, report per source**
 Each source shows upcoming events (poster, date, venue/city, prices, ticket link) or a clear status. Confirm: no duplicates (name variants, two sources, no "Date TBA" placeholders); pass expands to exactly its included parties, separately-sold stand alone; spotlight poster uncropped with working Hide; filters start collapsed; calendar pass dates correct; "Promo: MANDJ" only on Unleash/Gloss; USD chips automatic on load; venue lines open Google Maps; Refresh shows progress without flashing, preserves marks, no stale alert; both themes render Ticket Sweep readably; data survives restart. Include both performance rounds with timings.
