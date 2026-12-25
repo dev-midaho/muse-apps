@@ -8,7 +8,7 @@ Each app lives in its own folder under [`spaces/`](spaces/), with a README expla
 
 | App | What it does | Prompt |
 | --- | --- | --- |
-| [Party Pop](spaces/party-pop/) | Track parties from organizer and ticket links: poster photos, weekend passes, prices with USD conversion, list + calendar views | [prompt.md](spaces/party-pop/prompt.md) |
+| [Party Lineup](spaces/party-lineup/) | Track parties from organizer and ticket links: poster photos, weekend passes, ticket tiers with USD conversion, bookmark want-to-buy list, list + calendar views | [prompt.md](spaces/party-lineup/prompt.md) |
 
 ## How to use a prompt
 
