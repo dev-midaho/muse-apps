@@ -16,7 +16,7 @@ Build me a personal app called **Party Lineup** (display name and page title):
    - Never fail silently: keep the source saved with a clear status, keep partial data, let me complete it manually.
 
 2. **Passes and dedupe**
-   - A pass is one parent card expanding to its individual events (own date, venue, price, ticket link; children inherit the pass photo).
+   - A pass is one parent card expanding to its individual events (own date, venue, price, ticket link; children inherit the pass photo only when they have no poster of their own).
    - Parties sold separately from a pass are standalone cards.
    - Dedupe robustly, pass children included:
      - Same event under a name variant, from two sources, or in the same time slot updates the existing card.
@@ -31,24 +31,24 @@ Build me a personal app called **Party Lineup** (display name and page title):
    - Duplicate pass parties (including name variants) auto-merge on refresh so they can't return.
 
 3. **Cards and views**
-   - Compact cards sorted by upcoming date: portrait poster (natural ratio, stored by the app), name, date/time, venue/city, ticket tiers (requirement 9), badges (NEW, PASS + party count, sold-out).
+   - Compact cards sorted by upcoming date: portrait poster (natural ratio, stored by the app), name, date/time, venue/city, ticket tiers (requirement 9), badges (NEW for parties first seen in the last 7 days, PASS + party count, sold-out).
    - A refresh change in the last 7 days (date, venue, city, or price) gets a quiet "Updated" marker — small gray text with a tiny dot, no colored pill — with a "Clear new / updated highlights" control.
    - A party's own poster is never overwritten by pass artwork.
    - Missing or dead posters auto-repair on refresh: if a saved poster URL no longer loads, fall back to the ticket page's own share image (og:image) or other ticket-page artwork, store the repaired poster in the app, and backfill existing cards; honest placeholder when none exists anywhere — never invent one.
+   - Each card shows the ticket host (e.g. sickening.events) with a copy-link button, so a blocked ticket link can be pasted into another browser or VPN.
    - Upcoming / Past / Archive views with counts.
    - "Load more" accumulates into the list instead of replacing it.
 
 4. **Coming up next spotlight**
-   - Multi-day passes stay in Upcoming/bookmarked until they end; the spotlight skips bought, sold-out, and already-started parties.
    - The soonest eligible event is a regular card in a gradient frame with soft glow and a tilted bright-pink "Coming up next" sticker/tag; the frame border is the same thickness on all sides (top, bottom, and sides).
    - Never crop portrait posters into a landscape hero.
    - Keeps all controls (bookmark, ticket button, Edit, Hide).
    - Hiding it (not interested) promotes the next party.
    - A spotlight pass expands in place instead of repeating below.
+   - Multi-day passes stay in Upcoming/bookmarked until they end; the spotlight skips bought, sold-out, and already-started parties.
 
 5. **Collapsed search & filters**
    - View tabs, search, and city/date filters behind one button labeled with view + count (e.g. "Upcoming (11) · Search & filters"), with active-filter badge and clear button.
-   - Events show first.
    - Inside:
      - Bookmarked (count) and Hidden (count) toggles.
      - City filter full-width on its own row, offering only cities with matchable cards.
@@ -64,7 +64,6 @@ Build me a personal app called **Party Lineup** (display name and page title):
    - No Interested/Going/Attended statuses, and no bought-check button in the UI.
    - One icon mark on every card, spotlight, expanded pass party, and calendar day card: a bookmark (want-to-buy list), plus icon-only ticket button, Edit and Hide.
    - No BOOKMARKED text label or badge — the filled icon alone shows the state.
-   - Bookmarks persist through refreshes, dedupe, and JSON export/import.
    - Bought is an agent-only server-side mark with no UI button, so Muse can mark a party bought after buying it in chat, which clears its bookmark.
    - Expose the bookmarked list as a readable data action (ticket links, tiers, promo flags) so Muse can read it and buy in chat:
      - A bookmarked pass plus its bookmarked parties count once; bought parties and parties inside a bought pass are excluded.
@@ -79,7 +78,7 @@ Build me a personal app called **Party Lineup** (display name and page title):
      - Validate dates/times/prices/URLs and imported backups before saving.
      - Editing never locks untouched fields against refresh.
      - Hide/delete so refreshes don't bring events back.
-   - Manual edits, bookmarks, photos, and hidden events survive refreshes.
+   - Bookmarks, manual edits, photos, and hidden events survive refreshes, dedupe, and export/import.
 
 8. **Promo chip**
    - Unleash BKK and Gloss Magazine events show a "Promo: MANDJ" chip (my promoter code); tap copies it with a "Copied" confirmation. If no promo code is available for a party, don't show a promo chip at all — no empty or placeholder chip.
@@ -109,13 +108,13 @@ Build me a personal app called **Party Lineup** (display name and page title):
       - Source-link entry.
       - "Add party manually" button.
       - The full Sources list (label, status, event count, resolved ticket link, last-checked, per-source refresh/remove).
-      - Export/import backup (export file `party-lineup-backup.json`; old Party Pop backups still import).
+      - Export/import backup.
       - No Sources section buried at the bottom.
     - Refresh all re-checks every source via the fallback chain, plus a silent daily refresh.
     - Never duplicate; fallback success counts as refreshed (no stale "couldn't refresh" alert).
     - Removing a source keeps bookmarked/manual events (and server-side bought state).
     - During Refresh all:
-      - Sources pull in batches of 4 (12 sources = 3 batches); progress steps 0/12 → 4/12 → 8/12 → 12/12 with "Batch X of 3", and the list updates once per batch.
+      - Sources pull in batches of 4 (e.g. 12 sources = 3 batches, progress stepping 0/12 → 4/12 → 8/12 → 12/12 with "Batch X of 3"), and the list updates once per batch.
       - Progress is a floating pill under the header that stays for the whole run — checked/total count and progress bar, no per-source list.
       - List stays on screen, never blanks to "Loading parties…" during sync; updates swap in place preserving scroll position and expanded passes.
       - Refresh icon spins only while a sync is really in flight and can't be double-tapped.
@@ -127,7 +126,7 @@ Build me a personal app called **Party Lineup** (display name and page title):
       - Refresh merges are serialized (lock/queue); stale/superseded checks never merge, and only current-source events get linked to that source.
       - Completion settles the source to done/partial/error.
       - Each source check times out after 3 minutes: it settles keeping last good data and late results are dropped. (Separate from the 5-minute manual-sync cooldown and 5-minute stuck-check recovery, which stay the same as each other.)
-      - Stuck checks auto-recover (5 min, the same duration as the manual-sync cooldown) keeping last good data.
+      - A check claim that never settles at all auto-recovers after 5 min (the same duration as the manual-sync cooldown) keeping last good data.
     - Every sync run logs total/per-batch/per-source durations and the path taken; expose a sync-log data action so Muse can read a plain diagnostic summary (slowest source, timeouts, likely fix).
 
 **Design**
@@ -142,7 +141,7 @@ Build me a personal app called **Party Lineup** (display name and page title):
   - Dark = purple shapes and accents on dark gray, with all borders white (cards, buttons, chips, inputs, posters, calendar) so they stay visible — only the promo coupon keeps its charcoal dashed border on light gray.
   - Remember the choice, else follow system.
   - When set to follow system, track system theme changes live.
-- Mobile-first, big tap targets, readable in both modes, background never fights the cards.
+- Mobile-first, big tap targets; background never fights the cards.
 
 **Performance and durability**
 - Fast at scale: server-side search/filter/pagination, indexes on dates and sources, lazy posters, background source checks, correct merges with hundreds of sources/events.
@@ -155,26 +154,27 @@ Build me a personal app called **Party Lineup** (display name and page title):
 - Failed/partial refresh keeps last good data; per-source merges are all-or-nothing.
 - JSON export/import backup of sources, events, tiers, posters, bookmarks, hidden state, and bought state as `party-lineup-backup.json` (old Party Pop backups still import).
 
-**Design review — 2 performance rounds before done**
-- Round 1 before UI: data model, indexes, pagination, background refresh, photo storage, caching.
-- Round 2 after examples work:
-  - Synthetic load test (100+ sources, 5,000 events, kept out of real data).
-  - Measure list/search/calendar/refresh-merge on a mid-range phone profile.
-  - Fix bottlenecks, re-measure.
-- Report findings, changes, and final timings for both rounds.
+**Verification — performance, edge cases, and race conditions**
+- Before calling it done, run an explicit verification pass covering:
+  - **Performance — 2 rounds:**
+    - Round 1 before UI: data model, indexes, pagination, background refresh, photo storage, caching.
+    - Round 2 after examples work: synthetic load test (100+ sources, 5,000 events, kept out of real data); measure list/search/calendar/refresh-merge on a mid-range phone profile; fix bottlenecks, re-measure; no perceptible delay on real data.
+  - **Edge cases:** empty/past-only sources, missing posters/prices/dates, sold-out-only tiers, name variants, pass children sold separately, hidden/bookmarked/bought combinations, bad or truncated refresh data, invalid manual input and imports.
+  - **Race conditions:** overlapping refreshes, double-tapped sync, per-source refresh during Refresh all, stale/superseded checks finishing late, edits/bookmarks/hides made while a sync is in flight, and merges running concurrently — none may duplicate, resurrect, or lose data.
+- Fix what the pass finds, re-verify, and report findings, changes, and final timings per area.
 
 **Examples — seed as starting Sources, run a first check on each**
 - https://whitepartybangkok.com/tickets/ — states pass inclusions vs separately-sold parties; follow ticket link for dates/venues/tiers/prices, exclude merchandise; separately-sold parties are standalone
 - https://www.instagram.com/unleashbkk/ — several bio links; follow the ticket link, ignore the chat-group link
 - https://glossmagazine.net/glosspresents/ — poster images linking to Eventbrite; follow for dates/venues/prices
 - https://www.circuitmom.com/events — listing linking out to a ticket site; follow outbound links
-- https://www.instagram.com/dad_sf/ — resolve via bio website link
+- https://www.instagram.com/dad_sf/ — bio link
 - https://www.eventbrite.com/cc/afterglow-parties-79629/ — collection with many past editions; import upcoming only
 - https://www.instagram.com/mull.party/ and https://ra.co/promoters/120252 — same promoter, both sources, never duplicate the party
-- https://www.instagram.com/daytimerealness/ — bio link is one Eventbrite ticket page; import it, don't invent recurring dates
-- https://winterparty.com/2027/events.html — festival events listing; follow outbound ticket links
-- https://purplefoundation.org/tickets — organizer tickets page; extract events, tiers, prices
-- https://ricsenapresents.com/#upcoming — organizer upcoming-events section; follow outbound ticket links
+- https://www.instagram.com/daytimerealness/ — bio link is one Eventbrite page; import it, no invented recurring dates
+- https://winterparty.com/2027/events.html — festival listing; follow outbound ticket links
+- https://purplefoundation.org/tickets — organizer tickets page
+- https://ricsenapresents.com/#upcoming — upcoming-events section; follow outbound ticket links
 
 **Verify before calling it done, report per source**
 - Each source shows upcoming events (poster, date, venue/city, price, ticket link) or a clear status.
@@ -185,32 +185,20 @@ Build me a personal app called **Party Lineup** (display name and page title):
   - Every available tier first (all the same light green), then the one highest-priced sold-out tier at the bottom in light gray, struck through (other sold-out tiers hidden; a tier removed from the ticket page is not kept), as Soft Blocks with plain-text USD automatic on load, prices not clickable.
   - No pass is parented to its own duplicate (no cycles hiding a party from Upcoming); shared nights stay with the visible/bookmarked pass, a hidden pass keeps only exclusive nights, and duplicate pass parties auto-merge on refresh.
   - Bookmark-only mark everywhere, with no bought-check button and no BOOKMARKED label.
-  - Bookmarked filter works.
-  - Muse marking bought server-side clears the bookmark.
-  - Bookmarks survive refresh and export/import.
-  - Export is `party-lineup-backup.json` and an old Party Pop backup imports.
-  - Bright-pink "Coming up next" tag shows correctly.
-  - Quiet gray "Updated" marker (last-7-days change, clearable) shows correctly.
-  - Spotlight poster uncropped, with working Hide.
+  - Bookmarked filter works; Muse marking bought server-side clears the bookmark.
+  - Bright-pink "Coming up next" tag, quiet gray "Updated" marker, uncropped spotlight poster with working Hide.
   - Hidden toggle + Unhide work, and hidden parties (and hidden-pass children) stay out of views/calendar/search.
   - Missing/dead posters backfill from the ticket page's share image (og:image) or artwork and display; honest placeholder otherwise.
-  - Filters start collapsed.
-  - Dates is one button showing the range.
-  - City filter full-width, with only matchable cities.
-  - Search treats %/_ literally.
-  - From/To can't invert.
-  - Load more accumulates.
-  - "Promo: MANDJ" dashed coupon only where a promo code is available (Unleash/Gloss); no promo chip when no code is available, and no other dashed borders.
-  - Venue lines open Google Maps.
-  - Editing edits the full tier list, validates input, and untouched fields still refresh.
+  - Filters start collapsed; Dates is one range button (From/To can't invert); city filter full-width with only matchable cities; search treats %/_ literally.
+  - Load more accumulates; data survives restart.
+  - Promo coupon per requirement 8; no other dashed borders.
+  - Venue lines open Google Maps; editing edits the full tier list, validates input, untouched fields still refresh.
   - Hiding keeps the bookmark and unhide restores it; spotlight skips bought/sold-out/started; multi-day passes stay in Upcoming until they end.
   - Dedupe unit tests cover name variants and pass groupings.
-  - + panel manages sources/manual events.
-  - Header buttons icon-only.
+  - + panel manages sources/manual events; header buttons icon-only.
   - Refresh shows the floating progress pill (batches of 4, count + bar, no per-source list), list never blanks, scroll/expanded passes preserved, bookmarks preserved, no stale alert.
   - A source check past 3 minutes settles keeping last good data with late results dropped; the sync-log action returns a readable diagnostic summary.
   - Repeat tap within 5 minutes shows the "All caught up ✨" cooldown label and starts no checks.
   - A stuck check auto-recovers keeping last good data.
   - Both themes render Ticket Sweep readably; dark borders white; follow-system tracks OS theme changes.
-  - Data survives restart.
-- Include both performance rounds with timings.
+- Include the performance / edge-case / race-condition verification results with timings.
