@@ -73,7 +73,7 @@ Build me a personal app called **Party Lineup** (display name and page title):
    - Manual edits, bookmarks, photos, and hidden events survive refreshes.
 
 8. **Promo chip**
-   - Unleash BKK and Gloss Magazine events show a "Promo: MANDJ" chip (my promoter code); tap copies it with a "Copied" confirmation.
+   - Unleash BKK and Gloss Magazine events show a "Promo: MANDJ" chip (my promoter code); tap copies it with a "Copied" confirmation. If no promo code is available for a party, don't show a promo chip at all — no empty or placeholder chip.
    - It's a dashed coupon — the one exception to the no-dashed-borders rule:
      - Light gray background, dark text, charcoal dashed border.
      - Border turns solid briefly while showing "Copied", in both themes.
@@ -81,10 +81,10 @@ Build me a personal app called **Party Lineup** (display name and page title):
    - Show in list, spotlight, and calendar day views.
 
 9. **Prices and USD**
-   - Show every ticket tier still available plus the one highest-priced sold-out/unavailable tier (struck through, marked "Sold out") so I can see how much the price has jumped; other sold-out tiers stay hidden.
+   - Show every ticket tier still available first, then the one highest-priced sold-out/unavailable tier at the bottom of the tier list (struck through, marked "Sold out") so I can see how much the price has jumped; other sold-out tiers stay hidden.
    - Applies everywhere: spotlight, list, expanded pass parties, calendar day view.
    - Refreshes keep sold-out tiers still listed on the ticket page; a tier removed from the page entirely is not kept as price history.
-   - Tiers render as Soft Blocks: borderless soft-tinted rounded rectangles (mint for the lowest available, soft pink for other available tiers, lilac for the sold-out tier).
+   - Tiers render as Soft Blocks: borderless soft-tinted rounded rectangles — all available tiers the same light green, the sold-out tier light gray.
      - No pills, no dashed borders, no tap behavior; prices read as info, not buttons.
    - USD conversion shows automatically on load as plain colored text beside each non-USD tier ("≈ $261", whole dollars).
      - Rate fetched once per currency and cached daily.
@@ -169,7 +169,7 @@ Build me a personal app called **Party Lineup** (display name and page title):
   - No duplicates (name variants, two sources, pass children, same-slot, no "Date TBA" placeholders).
   - Stale rows retire without touching bought/bookmarked/manual/hidden/past.
   - Pass expands to exactly its included parties; separately-sold stand alone.
-  - Every available tier plus the one highest-priced sold-out tier struck through (other sold-out tiers hidden; a tier removed from the ticket page is not kept) as Soft Blocks with plain-text USD automatic on load, prices not clickable.
+  - Every available tier first (all the same light green), then the one highest-priced sold-out tier at the bottom in light gray, struck through (other sold-out tiers hidden; a tier removed from the ticket page is not kept), as Soft Blocks with plain-text USD automatic on load, prices not clickable.
   - No pass is parented to its own duplicate (no cycles hiding a party from Upcoming); shared nights stay with the visible/bookmarked pass, a hidden pass keeps only exclusive nights, and duplicate pass parties auto-merge on refresh.
   - Bookmark-only mark everywhere, with no bought-check button and no BOOKMARKED label.
   - Bookmarked filter works.
@@ -187,7 +187,7 @@ Build me a personal app called **Party Lineup** (display name and page title):
   - Search treats %/_ literally.
   - From/To can't invert.
   - Load more accumulates.
-  - "Promo: MANDJ" dashed coupon only on Unleash/Gloss; no other dashed borders.
+  - "Promo: MANDJ" dashed coupon only where a promo code is available (Unleash/Gloss); no promo chip when no code is available, and no other dashed borders.
   - Venue lines open Google Maps.
   - Editing preserves tiers, and untouched fields still refresh.
   - + panel manages sources/manual events.
