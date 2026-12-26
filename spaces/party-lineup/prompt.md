@@ -29,7 +29,7 @@ Build me a personal app called **Party Lineup** (display name and page title):
 3. **Cards and views**
    - Compact cards sorted by upcoming date: portrait poster (natural ratio, stored by the app), name, date/time, venue/city, ticket tiers (requirement 9), badges (NEW, PASS + party count, sold-out).
    - A refresh change in the last 7 days (date, venue, city, or price) gets a quiet "Updated" marker — small gray text with a tiny dot, no colored pill — with a "Clear new / updated highlights" control.
-   - Missing posters auto-repair from ticket page artwork on refresh; honest placeholder when none exists anywhere — never invent one.
+   - Missing or dead posters auto-repair on refresh: if a saved poster URL no longer loads, fall back to the ticket page's own share image (og:image) or other ticket-page artwork, store the repaired poster in the app, and backfill existing cards; honest placeholder when none exists anywhere — never invent one.
    - Upcoming / Past / Archive views with counts.
    - "Load more" accumulates into the list instead of replacing it.
 
@@ -180,7 +180,7 @@ Build me a personal app called **Party Lineup** (display name and page title):
   - Quiet gray "Updated" marker (last-7-days change, clearable) shows correctly.
   - Spotlight poster uncropped, with working Hide.
   - Hidden toggle + Unhide work, and hidden parties (and hidden-pass children) stay out of views/calendar/search.
-  - Missing posters backfill from ticket pages; honest placeholder otherwise.
+  - Missing/dead posters backfill from the ticket page's share image (og:image) or artwork and display; honest placeholder otherwise.
   - Filters start collapsed.
   - Dates is one button showing the range.
   - City filter full-width, with only matchable cities.
