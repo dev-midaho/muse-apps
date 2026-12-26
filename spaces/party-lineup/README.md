@@ -16,7 +16,7 @@ A personal party tracker built with Muse. Paste an organizer or ticket link and 
 - **Poster photos** on every entry, stored by the app
 - **Collapsed search & filters** — events first, controls behind one button with an active-filter badge
 - **List | Calendar toggle** — month view with photo dots; pass parties land on their own dates
-- **All available ticket tiers** — plus the most recent sold-out tier struck through, so you can see the price jump; automatic plain-text USD conversion on load
+- **All available ticket tiers** — plus the highest-priced sold-out tier struck through, so you can see the price jump; automatic plain-text USD conversion on load
 - **Promo coupon** — dashed "Promo: MANDJ" tap-to-copy chip on Unleash and Gloss cards
 - **Map links** — tap a venue to open it in Google Maps
 - **Bookmark want-to-buy list** — icon-only, no bought-check button or status clutter; Muse can buy bookmarked tickets in chat with your payment approval, never auto-buy

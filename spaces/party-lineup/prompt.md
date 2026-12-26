@@ -22,6 +22,9 @@ Build me a personal app called **Party Lineup** (display name and page title):
      - A name-only placeholder is absorbed into its complete counterpart, never left as a "Date TBA" duplicate.
      - Dateless re-extraction never downgrades known dates/prices.
    - On a complete extraction, retire stale rows the source no longer lists — but never retire bought, bookmarked, manual, hidden, or past rows.
+   - A pass must never be parented to its own duplicate — no parent cycles that hide a party from Upcoming.
+   - Shared pass nights stay attached to the visible/bookmarked pass; a hidden pass keeps only its exclusive nights.
+   - Duplicate pass parties (including name variants) auto-merge on refresh so they can't return.
 
 3. **Cards and views**
    - Compact cards sorted by upcoming date: portrait poster (natural ratio, stored by the app), name, date/time, venue/city, ticket tiers (requirement 9), badges (NEW, PASS + party count, sold-out).
@@ -56,7 +59,7 @@ Build me a personal app called **Party Lineup** (display name and page title):
    - One icon mark on every card, spotlight, expanded pass party, and calendar day card: a bookmark (want-to-buy list), plus icon-only ticket button, Edit and Hide.
    - No BOOKMARKED text label or badge — the filled icon alone shows the state.
    - Bookmarks persist through refreshes, dedupe, and JSON export/import.
-   - Bought state may stay server-side only, so Muse can mark a party bought after buying it in chat, which clears its bookmark.
+   - Bought is an agent-only server-side mark with no UI button, so Muse can mark a party bought after buying it in chat, which clears its bookmark.
    - Expose the bookmarked list as a readable data action (ticket links, tiers, promo flags) so Muse can read it and buy in chat:
      - Checkout to the final total.
      - I approve payment.
@@ -78,7 +81,7 @@ Build me a personal app called **Party Lineup** (display name and page title):
    - Show in list, spotlight, and calendar day views.
 
 9. **Prices and USD**
-   - Show every ticket tier still available plus the one most recent sold-out/unavailable tier (struck through, marked "Sold out") so I can see how much the price has jumped; older sold-out tiers stay hidden.
+   - Show every ticket tier still available plus the one highest-priced sold-out/unavailable tier (struck through, marked "Sold out") so I can see how much the price has jumped; other sold-out tiers stay hidden.
    - Applies everywhere: spotlight, list, expanded pass parties, calendar day view.
    - Refreshes keep sold-out tiers still listed on the ticket page; a tier removed from the page entirely is not kept as price history.
    - Tiers render as Soft Blocks: borderless soft-tinted rounded rectangles (mint for the lowest available, soft pink for other available tiers, lilac for the sold-out tier).
@@ -166,7 +169,8 @@ Build me a personal app called **Party Lineup** (display name and page title):
   - No duplicates (name variants, two sources, pass children, same-slot, no "Date TBA" placeholders).
   - Stale rows retire without touching bought/bookmarked/manual/hidden/past.
   - Pass expands to exactly its included parties; separately-sold stand alone.
-  - Every available tier plus the one most recent sold-out tier struck through (older sold-out hidden; a tier removed from the ticket page is not kept) as Soft Blocks with plain-text USD automatic on load, prices not clickable.
+  - Every available tier plus the one highest-priced sold-out tier struck through (other sold-out tiers hidden; a tier removed from the ticket page is not kept) as Soft Blocks with plain-text USD automatic on load, prices not clickable.
+  - No pass is parented to its own duplicate (no cycles hiding a party from Upcoming); shared nights stay with the visible/bookmarked pass, a hidden pass keeps only exclusive nights, and duplicate pass parties auto-merge on refresh.
   - Bookmark-only mark everywhere, with no bought-check button and no BOOKMARKED label.
   - Bookmarked filter works.
   - Muse marking bought server-side clears the bookmark.
