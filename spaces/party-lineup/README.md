@@ -20,7 +20,7 @@ A personal party tracker built with Muse. Paste an organizer or ticket link and 
 - **Promo coupon** — dashed "Promo: MANDJ" tap-to-copy chip on Unleash and Gloss cards
 - **Map links** — tap a venue to open it in Google Maps
 - **Bookmark want-to-buy list** — icon-only, no bought-check button or status clutter; Muse can buy bookmarked tickets in chat with your payment approval, never auto-buy
-- **Refresh all with a compact progress panel** (no flashing, no per-source list) **+ silent daily refresh** and a 15-minute manual-sync cooldown, quiet "Updated" markers, no duplicates
+- **Refresh all with a compact progress panel** (no flashing, no per-source list) **+ silent daily refresh** and a 5-minute manual-sync cooldown, quiet "Updated" markers, no duplicates
 - **Hidden view** — hide parties you're not interested in, unhide them anytime from Search & filters
 - **Light/dark mode** — pink Sugar Pop by day, purple on dark gray by night, over a layered Ticket Sweep background
 - **Data that sticks** — persistent storage, archive after 6 months, JSON export/import backup (`party-lineup-backup.json`; old Party Pop backups still import)

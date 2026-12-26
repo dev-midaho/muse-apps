@@ -34,7 +34,7 @@ Build me a personal app called **Party Lineup** (display name and page title):
    - "Load more" accumulates into the list instead of replacing it.
 
 4. **Coming up next spotlight**
-   - The soonest event is a regular card in a gradient frame with soft glow and a tilted bright-pink "Coming up next" sticker/tag.
+   - The soonest event is a regular card in a gradient frame with soft glow and a tilted bright-pink "Coming up next" sticker/tag; the frame border is the same thickness on all sides (top, bottom, and sides).
    - Never crop portrait posters into a landscape hero.
    - Keeps all controls (bookmark, ticket button, Edit, Hide).
    - Hiding it (not interested) promotes the next party.
@@ -109,13 +109,13 @@ Build me a personal app called **Party Lineup** (display name and page title):
       - List stays on screen, no flashing or jumping.
       - Compact progress panel only — "Checking your sources…", checked/total count, progress bar, one final summary, auto-dismiss after settling, no per-source list.
       - Refresh icon spins only while a sync is really in flight and can't be double-tapped.
-    - Manual syncs have a 15-minute cooldown stored server-side:
+    - Manual syncs have a 5-minute cooldown stored server-side:
       - Repeat taps within it start no checks and show "All caught up ✨ Parties don't update that often — try again in X min".
       - The daily silent refresh, per-source refresh, and a new source's first check are unaffected.
     - Sync must never spin forever:
       - Claim each source check atomically with a unique per-attempt key, so background-task dedupe never swallows a re-check marked "checking".
       - Completion settles the source to done/partial/error.
-      - Stuck checks auto-recover (~20 min) keeping last good data.
+      - Stuck checks auto-recover (5 min, the same duration as the manual-sync cooldown) keeping last good data.
 
 **Design**
 - Sugar Pop: candy pink, lavender, mint; chunky outlined cards; sticker badges; playful but readable.
@@ -193,7 +193,7 @@ Build me a personal app called **Party Lineup** (display name and page title):
   - + panel manages sources/manual events.
   - Header buttons icon-only.
   - Refresh shows compact progress (count + bar, no per-source list) without flashing, preserves bookmarks, no stale alert.
-  - Repeat tap within 15 minutes shows the "All caught up ✨" cooldown label and starts no checks.
+  - Repeat tap within 5 minutes shows the "All caught up ✨" cooldown label and starts no checks.
   - A stuck check auto-recovers keeping last good data.
   - Both themes render Ticket Sweep readably; dark borders white; follow-system tracks OS theme changes.
   - Data survives restart.
