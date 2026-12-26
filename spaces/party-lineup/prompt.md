@@ -20,22 +20,20 @@ Build me a personal app called **Party Lineup** (display name and page title):
    - Parties sold separately from a pass are standalone cards.
    - Dedupe robustly, pass children included:
      - Same event under a name variant, from two sources, or in the same time slot updates the existing card.
-     - Name matching covers short/prefixed variants (e.g. "ROAR" vs "ROAR – Thursday Opening Party", "Masterbeat: Cruise" vs "CRUISE") with same ticket/date/time safeguards so distinct parties never merge.
-     - Combined vs per-tier pass groupings reconcile, and a shared party can belong to multiple passes.
-     - A name-only placeholder is absorbed into its complete counterpart, never left as a "Date TBA" duplicate.
+     - Name matching covers short/prefixed variants (e.g. "ROAR" vs "ROAR – Thursday Opening Party", "Masterbeat: Cruise" vs "CRUISE") with same ticket/date/time safeguards so distinct parties never merge; duplicate pass parties (including name variants) auto-merge on refresh so they can't return.
+     - Combined vs per-tier pass groupings reconcile, a shared party can belong to multiple passes, and a name-only placeholder is absorbed into its complete counterpart, never left as a "Date TBA" duplicate.
      - Dateless re-extraction never downgrades known dates/prices.
    - On a complete extraction, retire stale rows the source no longer lists — but never retire bought, bookmarked, manual, hidden, or past rows.
    - Partial sources may retire stale duplicates only with guards; a count-drop sanity check stops a bad/truncated refresh from deleting real cards, and bought/manual/bookmarked/hidden pass parties are protected.
    - A pass must never be parented to its own duplicate — no parent cycles that hide a party from Upcoming.
    - Shared pass nights stay attached to the visible/bookmarked pass; a hidden pass keeps only its exclusive nights.
-   - Duplicate pass parties (including name variants) auto-merge on refresh so they can't return.
 
 3. **Cards and views**
    - Compact cards sorted by upcoming date: portrait poster (natural ratio, stored by the app), name, date/time, venue/city, ticket tiers (requirement 9), badges (NEW for parties first seen in the last 7 days, PASS + party count, sold-out).
-   - A refresh change in the last 7 days (date, venue, city, or price) gets a quiet "Updated" marker — small gray text with a tiny dot, no colored pill — with a "Clear new / updated highlights" control.
+   - A refresh change in the last 7 days (date, venue, city, or price) gets a quiet "Updated" marker — small gray text with a tiny dot, no colored pill — with a "Clear new / updated highlights" control. A NEW party never also shows Updated; one freshness marker at a time.
    - A party's own poster is never overwritten by pass artwork.
    - Missing or dead posters auto-repair on refresh: if a saved poster URL no longer loads, fall back to the ticket page's own share image (og:image) or other ticket-page artwork, store the repaired poster in the app, and backfill existing cards; honest placeholder when none exists anywhere — never invent one.
-   - Each card shows the ticket host (e.g. sickening.events) with a copy-link button, so a blocked ticket link can be pasted into another browser or VPN.
+   - Each card shows the ticket host as text (e.g. sickening.events); the ticket button opens the link — no separate copy-link button.
    - Upcoming / Past / Archive views with counts.
    - "Load more" accumulates into the list instead of replacing it.
 
@@ -176,7 +174,7 @@ Build me a personal app called **Party Lineup** (display name and page title):
 - https://purplefoundation.org/tickets — organizer tickets page
 - https://ricsenapresents.com/#upcoming — upcoming-events section; follow outbound ticket links
 
-**Verify before calling it done, report per source**
+**Verify checklist — the item list for the verification pass above, report per source**
 - Each source shows upcoming events (poster, date, venue/city, price, ticket link) or a clear status.
 - Confirm:
   - No duplicates (name variants, two sources, pass children, same-slot, no "Date TBA" placeholders).
